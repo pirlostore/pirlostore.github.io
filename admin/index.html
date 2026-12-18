@@ -120,6 +120,12 @@
       <input id="x_chlabel">
       <label for="x_churl">لينك القناة</label>
       <input id="x_churl" inputmode="url" dir="ltr">
+      <label for="x_apklabel">نص زرار تحميل التطبيق</label>
+      <input id="x_apklabel">
+      <label for="x_apkurl">لينك ملف التطبيق (APK)</label>
+      <input id="x_apkurl" inputmode="url" dir="ltr">
+      <label for="x_apknote">الجملة تحت زرار التطبيق</label>
+      <textarea id="x_apknote"></textarea>
     </div>
     <div class="card">
       <h2>صورة الواجهة</h2>
@@ -289,6 +295,9 @@ function renderEditor() {
     $('x_boturl').value = data.cta.botUrl || '';
     $('x_chlabel').value = data.cta.channelLabel || '';
     $('x_churl').value = data.cta.channelUrl || '';
+    $('x_apklabel').value = data.cta.apkLabel || '';
+    $('x_apkurl').value = data.cta.apkUrl || '';
+    $('x_apknote').value = data.cta.apkNote || '';
   }
   const box = $('tools');
   box.innerHTML = '';
@@ -409,6 +418,9 @@ function collect() {
   data.cta.botUrl = $('x_boturl').value.trim();
   data.cta.channelLabel = $('x_chlabel').value.trim();
   data.cta.channelUrl = $('x_churl').value.trim();
+  data.cta.apkLabel = $('x_apklabel').value.trim();
+  data.cta.apkUrl = $('x_apkurl').value.trim();
+  data.cta.apkNote = $('x_apknote').value.trim();
   data.tools.forEach((t) => { t.links = (t.links || []).filter((l) => l.url && l.url.trim()); });
   return data;
 }

@@ -26,7 +26,10 @@
     "botLabel": "🤖 جرّب البوت",
     "botUrl": "https://t.me/Pirlo_555Bot",
     "channelLabel": "📣 القناة",
-    "channelUrl": "https://t.me/Pirlo555B"
+    "channelUrl": "https://t.me/Pirlo555B",
+    "apkLabel": "📲 حمّل التطبيق (APK)",
+    "apkUrl": "Pirlo.apk",
+    "apkNote": "لأندرويد: نزّل الملف، افتحه، ولو الموبايل سأل اسمح بالتثبيت من مصدر غير معروف."
   },
   "start": {
     "heading": "البداية",

@@ -66,6 +66,14 @@ function contactButton(c) {
 }
 
 
+function apkButton(c) {
+  if (!c.apkLabel || !c.apkUrl) return '';
+  return (
+    '<a class="file-button pirlo-apk" data-variant="primary" href="' + esc(c.apkUrl) + '" download="Pirlo.apk" type="application/vnd.android.package-archive"><span>' + esc(c.apkLabel) + '</span></a>' +
+    (c.apkNote ? '<p class="pirlo-apk-note">' + esc(c.apkNote) + '</p>' : '')
+  );
+}
+
 function ctaBlock(c) {
   if (!c) return '';
   return (
@@ -74,6 +82,7 @@ function ctaBlock(c) {
     '<div class="pirlo-cta">' +
     '<a class="file-button" data-variant="primary" href="' + esc(c.botUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(c.botLabel) + '</span></a>' +
     '<a class="file-button" data-variant="ghost" href="' + esc(c.channelUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(c.channelLabel) + '</span></a>' +
+    apkButton(c) +
     '</div></section>'
   );
 }
