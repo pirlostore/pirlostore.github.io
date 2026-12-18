@@ -1109,3 +1109,5 @@ body { background: var(--ds-page); }
 body:has(> #root > .artifact-card) { background: none; }
 body:has(> #root > .artifact-card) > #root { padding: 0px; }
 #root > .artifact-card { border-radius: 0px; box-shadow: none; background: none; }
+/* page: wide hero image */
+.file-photos.is-single img { aspect-ratio: 16 / 9; }
