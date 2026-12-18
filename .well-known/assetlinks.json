@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.pirlostore.twa",
+        "sha256_cert_fingerprints": ["00:53:0D:D2:51:7C:DC:C1:34:97:56:CE:EE:E9:94:F4:BF:4B:5D:C3:50:67:26:C9:09:14:D1:28:E9:F9:02:34"]
+      }
+    }]
