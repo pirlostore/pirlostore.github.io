@@ -1,9 +1,9 @@
 /* Pirlo Store service worker: offline shell, never touches /admin */
-const CACHE = 'pirlo-v4';
+const CACHE = 'pirlo-v5';
 const CORE = [
   '/',
   '/index.html',
-  '/style.css',
+  '/style.css?v=20261219a',
   '/manifest.webmanifest',
   '/assets/hero.jpg',
   '/assets/favicon.png',

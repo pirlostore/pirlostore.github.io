@@ -9,6 +9,7 @@ const esc = (s) =>
     .replace(/"/g, '&quot;');
 
 const SITE_URL = 'https://pirlostore.github.io/';
+const CSS_VERSION = '20261219a';
 
 function countLabel(n) {
   if (n === 1) return 'أداة واحدة';
@@ -259,7 +260,7 @@ export function renderPage(data) {
     '<meta name="twitter:image" content="' + SITE_URL + 'assets/og.jpg">\n' +
     '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n' +
     '<link rel="preload" href="assets/6HBTCF3E.woff2" as="font" type="font/woff2" crossorigin>\n' +
-    '<link rel="stylesheet" href="style.css">\n' +
+    '<link rel="stylesheet" href="style.css?v=' + CSS_VERSION + '">\n' +
     '</head>\n<body>\n' +
     renderBody(data) +
     INSTALL_CHIP +
