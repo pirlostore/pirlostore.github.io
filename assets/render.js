@@ -74,6 +74,40 @@ function apkButton(c) {
   );
 }
 
+
+function cubeTile(tool, n) {
+  return (
+    '<a class="pirlo-cube" href="#tool-' + n + '" aria-label="' + esc(tool.name) + '">' +
+    '<span class="pirlo-cube-box">' +
+    '<i class="pirlo-cube-face"></i>' +
+    '<i class="pirlo-cube-top"></i>' +
+    '<i class="pirlo-cube-side"></i>' +
+    '<span class="pirlo-cube-num">' + n + '</span>' +
+    '</span>' +
+    '<span class="pirlo-cube-name">' + esc(tool.name) + '</span>' +
+    '</a>'
+  );
+}
+
+function dash(data) {
+  const tools = data.tools || [];
+  if (!tools.length) return '';
+  let n = 1;
+  const tiles = [];
+  for (const g of data.groups) {
+    for (const t of tools.filter((x) => x.group === g.id)) {
+      tiles.push(cubeTile(t, n));
+      n += 1;
+    }
+  }
+  return (
+    '<section class="pirlo-dash" aria-label="كل الأدوات">' +
+    '<p class="pirlo-dash-label">الأدوات</p>' +
+    '<div class="pirlo-cubes">' + tiles.join('') + '</div>' +
+    '</section>'
+  );
+}
+
 function ctaBlock(c) {
   if (!c) return '';
   return (
@@ -106,6 +140,7 @@ export function renderBody(data) {
     '<p class="file-caption">' + esc(data.hero.caption) + '</p>'
   );
   parts.push(ctaBlock(data.cta));
+  parts.push(dash(data));
   const steps = (data.start.steps || []).map((s, i) => '<li><span class="file-step-n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join('');
   parts.push(
     '<section class="file-group"><h2 class="file-group-heading">' + esc(data.start.heading) + '</h2>' +
