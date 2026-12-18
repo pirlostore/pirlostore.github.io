@@ -133,6 +133,24 @@ export function renderBody(data) {
   return '<main dir="rtl" lang="ar" class="file-card" data-width="fluid">' + parts.join('') + '</main>';
 }
 
+const INSTALL_CHIP =
+  '<div id="pirlo-install" hidden>' +
+  '<button id="pirlo-install-btn" type="button">📲 ثبّت التطبيق</button>' +
+  '<button id="pirlo-install-x" type="button" aria-label="إخفاء">×</button>' +
+  '</div>';
+
+const BOOT_SCRIPT =
+  '<script>(function(){' +
+  'if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}' +
+  'var chip=document.getElementById("pirlo-install");if(!chip)return;' +
+  'try{if(localStorage.getItem("pirlo-install-hidden")==="1")return;}catch(e){}' +
+  'var deferred=null,btn=document.getElementById("pirlo-install-btn"),x=document.getElementById("pirlo-install-x");' +
+  'window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;chip.hidden=false;});' +
+  'btn.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){chip.hidden=true;deferred=null;});});' +
+  'x.addEventListener("click",function(){chip.hidden=true;try{localStorage.setItem("pirlo-install-hidden","1");}catch(e){}});' +
+  'window.addEventListener("appinstalled",function(){chip.hidden=true;});' +
+  '})();<' + '/script>';
+
 export function renderPage(data) {
   const title = esc(data.site.title);
   const desc = esc(data.site.description);
@@ -176,6 +194,12 @@ export function renderPage(data) {
     '<meta name="color-scheme" content="dark">\n' +
     '<link rel="icon" href="assets/favicon.png" type="image/png" sizes="180x180">\n' +
     '<link rel="apple-touch-icon" href="assets/favicon.png">\n' +
+    '<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">\n' +
+    '<link rel="manifest" href="manifest.webmanifest">\n' +
+    '<meta name="mobile-web-app-capable" content="yes">\n' +
+    '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n' +
+    '<meta name="apple-mobile-web-app-title" content="Pirlo Store">\n' +
     '<meta property="og:type" content="website">\n' +
     '<meta property="og:site_name" content="Pirlo Store">\n' +
     '<meta property="og:locale" content="ar_EG">\n' +
@@ -194,6 +218,8 @@ export function renderPage(data) {
     '<link rel="stylesheet" href="style.css">\n' +
     '</head>\n<body>\n' +
     renderBody(data) +
+    INSTALL_CHIP +
+    BOOT_SCRIPT +
     '\n</body>\n</html>\n'
   );
 }

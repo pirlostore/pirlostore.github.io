@@ -74,6 +74,14 @@
 
   <section id="editor" class="hidden">
     <div class="card">
+      <h2>أدوات سريعة</h2>
+      <div class="row">
+        <button class="ghost" id="preview">معاينة الموقع</button>
+        <button class="ghost" id="opensite">فتح الموقع في تاب جديد</button>
+      </div>
+      <p class="small" style="margin-top:10px">المعاينة بتعرض الصفحة بالكلام اللي في الفورم دلوقتي، قبل الحفظ.</p>
+    </div>
+    <div class="card">
       <h2>عنوان الصفحة</h2>
       <label for="h_title">العنوان الكبير</label>
       <input id="h_title">
@@ -114,8 +122,47 @@
       <input id="x_churl" inputmode="url" dir="ltr">
     </div>
     <div class="card">
+      <h2>صورة الواجهة</h2>
+      <label for="h_src">مسار الصورة أو رابطها</label>
+      <input id="h_src" dir="ltr">
+      <label for="h_alt">وصف الصورة (لجوجل وقارئ الشاشة)</label>
+      <textarea id="h_alt"></textarea>
+      <label for="h_cap">الكابشن اللي تحت الصورة</label>
+      <textarea id="h_cap"></textarea>
+      <label for="h_file">أو ارفع صورة جديدة من الموبايل (بتتحفظ مكان الصورة الحالية)</label>
+      <input id="h_file" type="file" accept="image/*">
+    </div>
+
+    <div class="card">
+      <h2>قسم خد بالك</h2>
+      <label for="w_label">الليبل الصغير</label>
+      <input id="w_label">
+      <label for="w_heading">العنوان</label>
+      <input id="w_heading">
+      <label for="w_ctitle">عنوان التنبيه الأحمر</label>
+      <input id="w_ctitle">
+      <label for="w_ctext">نص التنبيه الأحمر</label>
+      <textarea id="w_ctext"></textarea>
+      <label for="w_bullets">النقط (كل نقطة في سطر لوحدها)</label>
+      <textarea id="w_bullets" style="min-height:170px"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>قسم المصادر</h2>
+      <label for="s_label">الليبل الصغير</label>
+      <input id="s_label">
+      <label for="s_heading">العنوان</label>
+      <input id="s_heading">
+      <label for="s_text">الجملة التوضيحية</label>
+      <textarea id="s_text"></textarea>
+      <label for="s_bullets">المصادر (كل مصدر في سطر لوحده)</label>
+      <textarea id="s_bullets" style="min-height:220px"></textarea>
+    </div>
+
+    <div class="card">
       <h2>الأدوات (9)</h2>
       <p class="hint">اضغط على أي أداة عشان تفتحها وتعدّل كلامها.</p>
+      <div class="row" style="margin-bottom:12px"><button class="primary" id="addtool">+ إضافة أداة جديدة</button></div>
       <div id="tools"></div>
     </div>
   </section>
@@ -136,6 +183,7 @@ import { renderPage } from '../assets/render.js';
 const OWNER = 'pirlostore', REPO = 'pirlostore.github.io', BRANCH = 'main';
 const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
 const LS_KEY = 'pirlo_admin_token';
+const SITE = 'https://pirlostore.github.io/';
 const $ = (id) => document.getElementById(id);
 let token = '';
 let data = null;
@@ -219,6 +267,22 @@ function renderEditor() {
   $('c_toptext').value = data.contactTop.text;
   $('c_bottext').value = data.contactBottom.text;
 
+  $('h_src').value = (data.hero && data.hero.src) || '';
+  $('h_alt').value = (data.hero && data.hero.alt) || '';
+  $('h_cap').value = (data.hero && data.hero.caption) || '';
+  if (data.warnings) {
+    $('w_label').value = data.warnings.label || '';
+    $('w_heading').value = data.warnings.heading || '';
+    $('w_ctitle').value = (data.warnings.callout && data.warnings.callout.title) || '';
+    $('w_ctext').value = (data.warnings.callout && data.warnings.callout.text) || '';
+    $('w_bullets').value = (data.warnings.bullets || []).join('\n');
+  }
+  if (data.sources) {
+    $('s_label').value = data.sources.label || '';
+    $('s_heading').value = data.sources.heading || '';
+    $('s_text').value = data.sources.text || '';
+    $('s_bullets').value = (data.sources.bullets || []).join('\n');
+  }
   if (data.cta) {
     $('x_text').value = data.cta.text || '';
     $('x_botlabel').value = data.cta.botLabel || '';
@@ -233,9 +297,18 @@ function renderEditor() {
     el.className = 'tool';
     const head = document.createElement('div');
     head.className = 'head';
-    head.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="nm"></span><span class="small">تعديل</span>';
+    head.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="nm"></span>' +
+      '<button type="button" class="ghost mini" data-act="up" title="فوق">▲</button>' +
+      '<button type="button" class="ghost mini" data-act="down" title="تحت">▼</button>' +
+      '<button type="button" class="ghost mini danger" data-act="del" title="حذف">حذف</button>';
     head.querySelector('.nm').textContent = tool.name;
-    head.addEventListener('click', () => el.classList.toggle('open'));
+    head.addEventListener('click', (ev) => {
+      const act = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-act') : null;
+      if (act === 'up') { ev.stopPropagation(); moveTool(i, -1); return; }
+      if (act === 'down') { ev.stopPropagation(); moveTool(i, 1); return; }
+      if (act === 'del') { ev.stopPropagation(); deleteTool(i); return; }
+      el.classList.toggle('open');
+    });
     const body = document.createElement('div');
     body.className = 'body';
 
@@ -314,6 +387,22 @@ function collect() {
   data.contactBottom.text = $('c_bottext').value.trim();
   data.contactBottom.url = data.contactTop.url;
   data.contactBottom.button = data.contactTop.button;
+  data.hero = data.hero || {};
+  data.hero.src = $('h_src').value.trim();
+  data.hero.alt = $('h_alt').value.trim();
+  data.hero.caption = $('h_cap').value.trim();
+  data.warnings = data.warnings || { callout: {} };
+  data.warnings.label = $('w_label').value.trim();
+  data.warnings.heading = $('w_heading').value.trim();
+  data.warnings.callout = data.warnings.callout || {};
+  data.warnings.callout.title = $('w_ctitle').value.trim();
+  data.warnings.callout.text = $('w_ctext').value.trim();
+  data.warnings.bullets = $('w_bullets').value.split('\n').map((x) => x.trim()).filter(Boolean);
+  data.sources = data.sources || {};
+  data.sources.label = $('s_label').value.trim();
+  data.sources.heading = $('s_heading').value.trim();
+  data.sources.text = $('s_text').value.trim();
+  data.sources.bullets = $('s_bullets').value.split('\n').map((x) => x.trim()).filter(Boolean);
   data.cta = data.cta || {};
   data.cta.text = $('x_text').value.trim();
   data.cta.botLabel = $('x_botlabel').value.trim();
@@ -381,6 +470,71 @@ $('forget').addEventListener('click', () => {
 
 $('save').addEventListener('click', save);
 $('reload').addEventListener('click', () => { if (confirm('تسيب التعديلات اللي معملتهاش؟')) location.reload(); });
+
+function moveTool(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= data.tools.length) return;
+  const t = data.tools[i]; data.tools[i] = data.tools[j]; data.tools[j] = t;
+  renderEditor();
+  say('اتغير الترتيب في الفورم. اضغط احفظ عشان يثبت على الموقع.', 'ok');
+}
+
+function deleteTool(i) {
+  const t = data.tools[i];
+  if (!confirm('تحذف "' + t.name + '" من الصفحة؟')) return;
+  data.tools.splice(i, 1);
+  renderEditor();
+  say('اتشالت من الفورم. اضغط احفظ عشان تتمسح من الموقع.', 'ok');
+}
+
+function addTool() {
+  data.tools.push({ name: 'أداة جديدة', group: (data.groups[0] || {}).id || 'net', what: '', money: '', reality: '', risk: '', links: [{ label: '', url: '' }] });
+  renderEditor();
+  say('اتضافت أداة جديدة في آخر القايمة. املأ كلامها واضغط احفظ.', 'ok');
+}
+
+function previewSite() {
+  try {
+    let html = renderPage(collect());
+    html = html.replace('href="style.css"', 'href="' + SITE + 'style.css"')
+               .replace('href="manifest.webmanifest"', 'href="#"')
+               .replace(/(src|href)="assets\//g, '$1="' + SITE + 'assets/');
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const w = window.open(url, '_blank');
+    if (!w) say('المتصفح منع فتح المعاينة. استخدم زرار فتح الموقع.', 'bad');
+  } catch (e) {
+    say('ماحلظش في المعاينة: ' + e.message, 'bad');
+  }
+}
+
+async function uploadHero(file) {
+  try {
+    say('بيرفع الصورة…', 'ok');
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / bitmap.width);
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(bitmap.width * scale);
+    cv.height = Math.round(bitmap.height * scale);
+    cv.getContext('2d').drawImage(bitmap, 0, 0, cv.width, cv.height);
+    const b64 = String(cv.toDataURL('image/jpeg', 0.84)).split(',')[1];
+    const cur = await gh('assets/hero.jpg?ref=' + BRANCH);
+    await gh('assets/hero.jpg', {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Update hero image from admin', content: b64, sha: cur.sha, branch: BRANCH })
+    });
+    data.hero = data.hero || {};
+    data.hero.src = 'assets/hero.jpg';
+    $('h_src').value = 'assets/hero.jpg';
+    say('الصورة اترفعت. اضغط احفظ عشان الصفحة تتحدث.', 'ok');
+  } catch (e) {
+    say('ماحلظش في رفع الصورة: ' + e.message, 'bad');
+  }
+}
+
+$('addtool').addEventListener('click', addTool);
+$('preview').addEventListener('click', previewSite);
+$('opensite').addEventListener('click', () => window.open(SITE, '_blank', 'noopener'));
+$('h_file').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) uploadHero(f); });
 
 const saved = localStorage.getItem(LS_KEY);
 if (saved) {
