@@ -1111,3 +1111,9 @@ body:has(> #root > .artifact-card) > #root { padding: 0px; }
 #root > .artifact-card { border-radius: 0px; box-shadow: none; background: none; }
 /* page: wide hero image */
 .file-photos.is-single img { aspect-ratio: 16 / 9; }
+
+/* page: bot + channel block */
+.pirlo-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.pirlo-cta .file-button { flex: 1 1 140px; align-self: stretch; max-width: none; font-size: 15px; }
+.pirlo-cta .file-button[data-variant="ghost"] { height: 44px; border-radius: 999px; background: rgba(120,160,255,0.08); border-color: rgba(120,160,255,0.45); color: #DCE6FF; box-shadow: none; font-weight: 700; }
+.pirlo-cta .file-button[data-variant="ghost"]:hover { background: rgba(120,160,255,0.16); }

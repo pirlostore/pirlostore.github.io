@@ -65,6 +65,19 @@ function contactButton(c) {
   );
 }
 
+
+function ctaBlock(c) {
+  if (!c) return '';
+  return (
+    '<section class="file-group pirlo-cta-block">' +
+    '<div class="file-text"><p class="file-p">' + esc(c.text) + '</p></div>' +
+    '<div class="pirlo-cta">' +
+    '<a class="file-button" data-variant="primary" href="' + esc(c.botUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(c.botLabel) + '</span></a>' +
+    '<a class="file-button" data-variant="ghost" href="' + esc(c.channelUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(c.channelLabel) + '</span></a>' +
+    '</div></section>'
+  );
+}
+
 export function renderBody(data) {
   const parts = [];
   parts.push(
@@ -83,6 +96,7 @@ export function renderBody(data) {
     '<img src="' + esc(data.hero.src) + '" alt="' + esc(data.hero.alt) + '" loading="eager" decoding="async" width="1600" height="900"></button></div>' +
     '<p class="file-caption">' + esc(data.hero.caption) + '</p>'
   );
+  parts.push(ctaBlock(data.cta));
   const steps = (data.start.steps || []).map((s, i) => '<li><span class="file-step-n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join('');
   parts.push(
     '<section class="file-group"><h2 class="file-group-heading">' + esc(data.start.heading) + '</h2>' +

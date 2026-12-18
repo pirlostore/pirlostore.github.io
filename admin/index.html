@@ -99,6 +99,20 @@
       <textarea id="c_bottext"></textarea>
     </div>
 
+
+    <div class="card">
+      <h2>البوت والقناة</h2>
+      <label for="x_text">الجملة فوق الزرارين</label>
+      <textarea id="x_text"></textarea>
+      <label for="x_botlabel">نص زرار البوت</label>
+      <input id="x_botlabel">
+      <label for="x_boturl">لينك البوت</label>
+      <input id="x_boturl" inputmode="url" dir="ltr">
+      <label for="x_chlabel">نص زرار القناة</label>
+      <input id="x_chlabel">
+      <label for="x_churl">لينك القناة</label>
+      <input id="x_churl" inputmode="url" dir="ltr">
+    </div>
     <div class="card">
       <h2>الأدوات (9)</h2>
       <p class="hint">اضغط على أي أداة عشان تفتحها وتعدّل كلامها.</p>
@@ -205,6 +219,13 @@ function renderEditor() {
   $('c_toptext').value = data.contactTop.text;
   $('c_bottext').value = data.contactBottom.text;
 
+  if (data.cta) {
+    $('x_text').value = data.cta.text || '';
+    $('x_botlabel').value = data.cta.botLabel || '';
+    $('x_boturl').value = data.cta.botUrl || '';
+    $('x_chlabel').value = data.cta.channelLabel || '';
+    $('x_churl').value = data.cta.channelUrl || '';
+  }
   const box = $('tools');
   box.innerHTML = '';
   data.tools.forEach((tool, i) => {
@@ -293,6 +314,12 @@ function collect() {
   data.contactBottom.text = $('c_bottext').value.trim();
   data.contactBottom.url = data.contactTop.url;
   data.contactBottom.button = data.contactTop.button;
+  data.cta = data.cta || {};
+  data.cta.text = $('x_text').value.trim();
+  data.cta.botLabel = $('x_botlabel').value.trim();
+  data.cta.botUrl = $('x_boturl').value.trim();
+  data.cta.channelLabel = $('x_chlabel').value.trim();
+  data.cta.channelUrl = $('x_churl').value.trim();
   data.tools.forEach((t) => { t.links = (t.links || []).filter((l) => l.url && l.url.trim()); });
   return data;
 }
