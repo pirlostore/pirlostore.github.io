@@ -1,15 +1,15 @@
-img[data-instinct-loading] { background-image: ; background-position-x: ; background-position-y: ; background-repeat: ; background-attachment: ; background-origin: ; background-clip: ; background-color: ; background-size: 200% 100%; animation: 1.6s ease-in-out 0s infinite normal none running instinct-image-loading; color: transparent; }
-@keyframes instinct-image-loading { 
+img[data-pirlo-loading] { background-image: ; background-position-x: ; background-position-y: ; background-repeat: ; background-attachment: ; background-origin: ; background-clip: ; background-color: ; background-size: 200% 100%; animation: 1.6s ease-in-out 0s infinite normal none running pirlo-image-loading; color: transparent; }
+@keyframes pirlo-image-loading { 
   100% { background-position: -200% 0px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  img[data-instinct-loading] { animation: auto ease 0s 1 normal none running none; }
+  img[data-pirlo-loading] { animation: auto ease 0s 1 normal none running none; }
 }
 
 html, body, #root { position: static !important; height: auto !important; overflow: clip visible !important; overscroll-behavior: auto !important; }
 
-html[data-instinct-modal-viewport] dialog:modal { position: fixed !important; top: var(--instinct-modal-top) !important; bottom: var(--instinct-modal-bottom) !important; max-height: var(--instinct-modal-height) !important; margin-top: auto !important; margin-bottom: auto !important; }
-html[data-instinct-modal-ack][data-instinct-modal-pending] dialog:modal, html[data-instinct-modal-ack][data-instinct-modal-pending] dialog:modal::backdrop { opacity: 0 !important; pointer-events: none !important; }
+html[data-pirlo-modal-viewport] dialog:modal { position: fixed !important; top: var(--pirlo-modal-top) !important; bottom: var(--pirlo-modal-bottom) !important; max-height: var(--pirlo-modal-height) !important; margin-top: auto !important; margin-bottom: auto !important; }
+html[data-pirlo-modal-ack][data-pirlo-modal-pending] dialog:modal, html[data-pirlo-modal-ack][data-pirlo-modal-pending] dialog:modal::backdrop { opacity: 0 !important; pointer-events: none !important; }
 
 *, ::after, ::before { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgba(59,130,246,.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
 ::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgba(59,130,246,.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
@@ -511,9 +511,9 @@ html.ds-sheet-frame, html.ds-sheet-frame body { position: fixed; width: 100%; ov
   46%, 65% { --file-placeholder-draw: 1; }
   92%, 100% { --file-placeholder-draw: 2; }
 }
-:is(.file-row-slot, .file-photo-card-photo):has(> img:not([data-instinct-loading])) > .file-placeholder { display: none; }
+:is(.file-row-slot, .file-photo-card-photo):has(> img:not([data-pirlo-loading])) > .file-placeholder { display: none; }
 :is(.file-row-slot, .file-photo-card-photo) > img { position: relative; }
-:is(.file-row-slot, .file-photo-card-photo) > img[data-instinct-loading] { opacity: 0; background: none; animation: auto ease 0s 1 normal none running none; }
+:is(.file-row-slot, .file-photo-card-photo) > img[data-pirlo-loading] { opacity: 0; background: none; animation: auto ease 0s 1 normal none running none; }
 @media (prefers-reduced-motion: reduce) {
   [data-live-id] :is(.file-row-slot, .file-photo-card-photo) img, .file-placeholder, .file-placeholder-icon { animation: auto ease 0s 1 normal none running none; }
 }
@@ -814,7 +814,7 @@ html.ds-sheet-frame, html.ds-sheet-frame body { position: fixed; width: 100%; ov
 .file-product-modal-header { position: sticky; top: 0px; z-index: 1; display: flex; align-items: center; justify-content: flex-end; margin-inline: -24px; padding: 12px; background: var(--ds-white); }
 .file-product-modal :focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 2px; }
 @media (max-width: 767px) {
-  html[data-instinct-modal-viewport] :is(.file-drawer, .file-product-modal):modal { height: auto; padding-bottom: 184px; scroll-padding-bottom: 160px; bottom: calc(var(--instinct-modal-bottom) - 160px) !important; max-height: calc(var(--instinct-modal-height) + 160px) !important; }
+  html[data-pirlo-modal-viewport] :is(.file-drawer, .file-product-modal):modal { height: auto; padding-bottom: 184px; scroll-padding-bottom: 160px; bottom: calc(var(--pirlo-modal-bottom) - 160px) !important; max-height: calc(var(--pirlo-modal-height) + 160px) !important; }
 }
 .file-product-zoom:focus-visible { outline-offset: -2px; }
 .file-variants { display: flex; flex-direction: column; gap: 14px; }
@@ -882,7 +882,7 @@ button.file-dot { cursor: pointer; }
 .file-viewer:modal .file-viewer-stage { animation: 400ms cubic-bezier(0.32, 0.72, 0, 1) 0s 1 normal both running file-dialog-grow-in; }
 .file-viewer[data-leaving], .file-viewer[data-leaving]::backdrop { animation: 200ms ease-in 0s 1 normal both running file-dialog-fade-out; }
 .file-viewer[data-leaving] .file-viewer-stage { animation: 200ms ease-in 0s 1 normal both running file-dialog-shrink-out; }
-html[data-instinct-modal-ack][data-instinct-modal-pending] :modal:not([data-leaving]), html[data-instinct-modal-ack][data-instinct-modal-pending] :modal:not([data-leaving])::backdrop, html[data-instinct-modal-ack][data-instinct-modal-pending] :modal:not([data-leaving]) * { animation-play-state: paused; }
+html[data-pirlo-modal-ack][data-pirlo-modal-pending] :modal:not([data-leaving]), html[data-pirlo-modal-ack][data-pirlo-modal-pending] :modal:not([data-leaving])::backdrop, html[data-pirlo-modal-ack][data-pirlo-modal-pending] :modal:not([data-leaving]) * { animation-play-state: paused; }
 @keyframes file-dialog-rise-in { 
   0% { transform: translateY(48px); }
 }
