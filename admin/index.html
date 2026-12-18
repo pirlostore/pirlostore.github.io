@@ -176,7 +176,7 @@ async function connect(t) {
   if (!repo.ok) throw new Error('GitHub رفض التوكن (' + repo.status + ').');
   const info = await repo.json();
   if (!info.permissions || !info.permissions.push) throw new Error('التوكن مقروء بس. لازم Contents: Read and write.');
-  const file = await gh('contents/data/tools.json?ref=' + BRANCH);
+  const file = await gh('data/tools.json?ref=' + BRANCH);
   shaJson = file.sha;
   data = JSON.parse(b64decode(file.content));
 }
@@ -306,14 +306,14 @@ async function save() {
     const jsonText = JSON.stringify(payload, null, 2);
     const html = renderPage(payload);
 
-    const putJson = await gh('contents/data/tools.json', {
+    const putJson = await gh('data/tools.json', {
       method: 'PUT',
       body: JSON.stringify({ message: 'Update content from admin', content: b64encode(jsonText), sha: shaJson, branch: BRANCH })
     });
     shaJson = putJson.content.sha;
 
-    const page = await gh('contents/index.html?ref=' + BRANCH);
-    await gh('contents/index.html', {
+    const page = await gh('index.html?ref=' + BRANCH);
+    await gh('index.html', {
       method: 'PUT',
       body: JSON.stringify({ message: 'Rebuild page from content', content: b64encode(html), sha: page.sha, branch: BRANCH })
     });
