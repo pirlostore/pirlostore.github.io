@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة تحكم Pirlo Store</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<style>
+  :root { color-scheme: dark; --bg:#07070C; --panel:#0F1018; --line:#232636; --ink:#F2F0F7; --dim:#9AA0B4; --gold:#E7C877; --blue:#5B8CFF; --ok:#4ADE80; --bad:#FF6B6B; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background: var(--bg); color: var(--ink); font-family: -apple-system, "Segoe UI", "Noto Naskh Arabic", "Tahoma", sans-serif; font-size:16px; line-height:1.6; }
+  body { padding: 0 0 96px; }
+  header.bar { position: sticky; top:0; z-index: 20; background: rgba(7,7,12,.92); backdrop-filter: blur(8px); border-bottom:1px solid var(--line); padding: 14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  header.bar h1 { margin:0; font-size:18px; font-weight:700; }
+  header.bar .dot { width:8px; height:8px; border-radius:50%; background:var(--gold); display:inline-block; margin-inline-start:8px; }
+  main { max-width: 780px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--panel); border:1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  h2 { font-size:16px; margin:0 0 10px; }
+  p.hint { color: var(--dim); font-size:14px; margin: 6px 0 14px; }
+  label { display:block; font-size:14px; color: var(--dim); margin: 12px 0 6px; }
+  input, textarea, select { width:100%; background:#0A0B12; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:13px 14px; font-size:16px; font-family:inherit; line-height:1.5; }
+  textarea { min-height: 88px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--blue); border-color: transparent; }
+  button { font-family:inherit; font-size:16px; font-weight:600; border-radius:12px; border:1px solid var(--line); background:#151726; color:var(--ink); padding:14px 18px; min-height:48px; cursor:pointer; }
+  button.primary { background: linear-gradient(180deg,#F0D89A,#D9B463); color:#1A1408; border-color:#D9B463; }
+  button.ghost { background: transparent; }
+  button:active { transform: translateY(1px); }
+  button[disabled] { opacity:.5; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row > * { flex: 1 1 160px; }
+  .tool { border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden; background:#0B0C14; }
+  .tool > .head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px; cursor:pointer; }
+  .tool > .head .num { width:28px; height:28px; border-radius:8px; background:#1A1D2C; color:var(--gold); display:grid; place-items:center; font-weight:700; font-size:14px; flex:0 0 auto; }
+  .tool > .head .nm { font-weight:700; flex:1; }
+  .tool > .body { padding: 4px 14px 16px; display:none; }
+  .tool.open > .body { display:block; }
+  .tool.open > .head { border-bottom:1px solid var(--line); }
+  .links .lk { display:flex; gap:8px; margin-bottom:8px; align-items:center; }
+  .links .lk input { flex:1; }
+  .links .lk button { flex:0 0 auto; padding:10px 12px; min-height:44px; }
+  #savebar { position: fixed; inset-inline: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(7,7,12,0), rgba(7,7,12,.96) 30%); }
+  #savebar .inner { max-width: 780px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+  #save { flex:1; font-size:18px; min-height:56px; }
+  #status { position: fixed; inset-inline: 0; bottom: 92px; max-width: 780px; margin: 0 auto; padding: 0 16px; }
+  #status .msg { border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight:600; display:none; }
+  #status .msg.ok { display:block; background:#0E2A19; border:1px solid #1E6B3E; color:#B9F5CE; }
+  #status .msg.bad { display:block; background:#2A0E0E; border:1px solid #6B1E1E; color:#FFC9C9; }
+  .hidden { display:none !important; }
+  a { color: var(--blue); }
+  .small { font-size: 13px; color: var(--dim); }
+  code { background:#151726; padding:2px 6px; border-radius:6px; font-size:13px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>لوحة تحكم Pirlo Store<span class="dot"></span></h1>
+  <a class="small" href="../" target="_blank" rel="noopener">الصفحة</a>
+</header>
+
+<main>
+  <section id="gate" class="card">
+    <h2>افتح بالتوكن</h2>
+    <p class="hint">الصفحة دي بتعدّل المحتوى على GitHub مباشرة. محتاجة توكن GitHub بصلاحية <b>Contents: Read and write</b> على ريبو <code>pirlostore/pirlostore.github.io</code>. التوكن بيتخزن في المتصفح ده بس، ومش بيتبعت لأي مكان غير GitHub.</p>
+    <label for="token">التوكن (ghp_… أو github_pat_…)</label>
+    <input id="token" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="connect">اتأكد وافتح</button>
+      <button class="ghost" id="forget">امسح التوكن من الجهاز</button>
+    </div>
+    <p class="small" id="gateMsg" style="margin-top:12px"></p>
+  </section>
+
+  <section id="editor" class="hidden">
+    <div class="card">
+      <h2>عنوان الصفحة</h2>
+      <label for="h_title">العنوان الكبير</label>
+      <input id="h_title">
+      <label for="h_fact">السطر الصغير تحت العنوان</label>
+      <input id="h_fact">
+      <label for="h_intro">المقدمة</label>
+      <textarea id="h_intro"></textarea>
+      <label for="s_title">عنوان التاب في المتصفح وجوجل</label>
+      <input id="s_title">
+      <label for="s_desc">وصف الصفحة لجوجل</label>
+      <textarea id="s_desc"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>التواصل</h2>
+      <label for="c_url">لينك التواصل (تيليجرام)</label>
+      <input id="c_url" inputmode="url" dir="ltr">
+      <label for="c_label">نص الزرار</label>
+      <input id="c_label">
+      <label for="c_toptext">الجملة اللي فوق الصورة</label>
+      <textarea id="c_toptext"></textarea>
+      <label for="c_bottext">الجملة اللي في آخر الصفحة</label>
+      <textarea id="c_bottext"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>الأدوات (9)</h2>
+      <p class="hint">اضغط على أي أداة عشان تفتحها وتعدّل كلامها.</p>
+      <div id="tools"></div>
+    </div>
+  </section>
+</main>
+
+<div id="status"><div class="msg" id="msg"></div></div>
+
+<div id="savebar" class="hidden">
+  <div class="inner">
+    <button class="primary" id="save">احفظ ونزّل التعديل</button>
+    <button class="ghost" id="reload">إلغاء</button>
+  </div>
+</div>
+
+<script type="module">
+import { renderPage } from '../assets/render.js';
+
+const OWNER = 'pirlostore', REPO = 'pirlostore.github.io', BRANCH = 'main';
+const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
+const LS_KEY = 'pirlo_admin_token';
+const $ = (id) => document.getElementById(id);
+let token = '';
+let data = null;
+let shaJson = null;
+
+const b64encode = (str) => {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+};
+const b64decode = (b64) => {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+};
+
+function say(text, kind) {
+  const m = $('msg');
+  m.textContent = text;
+  m.className = 'msg ' + (kind || 'ok');
+  clearTimeout(say._t);
+  if (kind === 'ok') say._t = setTimeout(() => { m.className = 'msg'; }, 6000);
+}
+
+async function gh(path, opts) {
+  const res = await fetch(API + path, Object.assign({
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
+  }, opts || {}));
+  let body = null;
+  try { body = await res.json(); } catch (e) { body = null; }
+  if (!res.ok) {
+    const err = new Error((body && body.message) || ('HTTP ' + res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+async function connect(t) {
+  token = t;
+  const repo = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO, {
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+  });
+  if (repo.status === 401) throw new Error('التوكن غلط أو منتهي.');
+  if (repo.status === 404) throw new Error('التوكن مش شايف الريبو. اتأكد إنه على نفس الحساب وعنده صلاحية على pirlostore.github.io.');
+  if (!repo.ok) throw new Error('GitHub رفض التوكن (' + repo.status + ').');
+  const info = await repo.json();
+  if (!info.permissions || !info.permissions.push) throw new Error('التوكن مقروء بس. لازم Contents: Read and write.');
+  const file = await gh('contents/data/tools.json?ref=' + BRANCH);
+  shaJson = file.sha;
+  data = JSON.parse(b64decode(file.content));
+}
+
+function field(labelText, value, oninput, opts) {
+  const wrap = document.createElement('div');
+  const l = document.createElement('label');
+  l.textContent = labelText;
+  const el = document.createElement(opts && opts.area ? 'textarea' : 'input');
+  el.value = value || '';
+  if (opts && opts.ltr) el.setAttribute('dir', 'ltr');
+  el.addEventListener('input', () => oninput(el.value));
+  wrap.appendChild(l);
+  wrap.appendChild(el);
+  return wrap;
+}
+
+function renderEditor() {
+  $('h_title').value = data.header.title;
+  $('h_fact').value = data.header.fact;
+  $('h_intro').value = data.header.intro;
+  $('s_title').value = data.site.title;
+  $('s_desc').value = data.site.description;
+  $('c_url').value = data.contactTop.url;
+  $('c_label').value = data.contactTop.button;
+  $('c_toptext').value = data.contactTop.text;
+  $('c_bottext').value = data.contactBottom.text;
+
+  const box = $('tools');
+  box.innerHTML = '';
+  data.tools.forEach((tool, i) => {
+    const el = document.createElement('div');
+    el.className = 'tool';
+    const head = document.createElement('div');
+    head.className = 'head';
+    head.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="nm"></span><span class="small">تعديل</span>';
+    head.querySelector('.nm').textContent = tool.name;
+    head.addEventListener('click', () => el.classList.toggle('open'));
+    const body = document.createElement('div');
+    body.className = 'body';
+
+    body.appendChild(field('الاسم', tool.name, (v) => { tool.name = v; head.querySelector('.nm').textContent = v; }));
+    const gsel = document.createElement('div');
+    const gl = document.createElement('label');
+    gl.textContent = 'المجموعة';
+    const sel = document.createElement('select');
+    data.groups.forEach((g) => {
+      const o = document.createElement('option');
+      o.value = g.id; o.textContent = g.heading;
+      if (g.id === tool.group) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', () => { tool.group = sel.value; });
+    gsel.appendChild(gl); gsel.appendChild(sel);
+    body.appendChild(gsel);
+
+    body.appendChild(field('بيعمل إيه', tool.what, (v) => { tool.what = v; }, { area: true }));
+    body.appendChild(field('الفلوس', tool.money, (v) => { tool.money = v; }, { area: true }));
+    body.appendChild(field('الواقع', tool.reality, (v) => { tool.reality = v; }, { area: true }));
+    body.appendChild(field('الخطر', tool.risk, (v) => { tool.risk = v; }, { area: true }));
+
+    const lw = document.createElement('div');
+    lw.className = 'links';
+    const ll = document.createElement('label');
+    ll.textContent = 'اللينكات (اسم + رابط)';
+    lw.appendChild(ll);
+    const rows = document.createElement('div');
+    lw.appendChild(rows);
+    const drawLinks = () => {
+      rows.innerHTML = '';
+      tool.links.forEach((lk, idx) => {
+        const row = document.createElement('div');
+        row.className = 'lk';
+        const lab = document.createElement('input');
+        lab.value = lk.label || ''; lab.placeholder = 'اسم اللينك'; lab.setAttribute('dir', 'auto');
+        lab.addEventListener('input', () => { lk.label = lab.value; });
+        const url = document.createElement('input');
+        url.value = lk.url || ''; url.placeholder = 'https://'; url.setAttribute('dir', 'ltr'); url.inputMode = 'url';
+        url.addEventListener('input', () => { lk.url = url.value; });
+        const del = document.createElement('button');
+        del.type = 'button'; del.textContent = 'حذف'; del.className = 'ghost';
+        del.addEventListener('click', () => { tool.links.splice(idx, 1); drawLinks(); });
+        row.appendChild(lab); row.appendChild(url); row.appendChild(del);
+        rows.appendChild(row);
+      });
+      const add = document.createElement('button');
+      add.type = 'button'; add.textContent = 'أضف لينك';
+      add.className = 'ghost';
+      add.addEventListener('click', () => { tool.links.push({ label: '', url: '' }); drawLinks(); });
+      rows.appendChild(add);
+    };
+    drawLinks();
+    body.appendChild(lw);
+
+    el.appendChild(head);
+    el.appendChild(body);
+    box.appendChild(el);
+  });
+
+  $('gate').classList.add('hidden');
+  $('editor').classList.remove('hidden');
+  $('savebar').classList.remove('hidden');
+}
+
+function collect() {
+  data.header.title = $('h_title').value.trim();
+  data.header.fact = $('h_fact').value.trim();
+  data.header.intro = $('h_intro').value.trim();
+  data.site.title = $('s_title').value.trim();
+  data.site.description = $('s_desc').value.trim();
+  data.contactTop.url = $('c_url').value.trim();
+  data.contactTop.button = $('c_label').value.trim();
+  data.contactTop.text = $('c_toptext').value.trim();
+  data.contactBottom.text = $('c_bottext').value.trim();
+  data.contactBottom.url = data.contactTop.url;
+  data.contactBottom.button = data.contactTop.button;
+  data.tools.forEach((t) => { t.links = (t.links || []).filter((l) => l.url && l.url.trim()); });
+  return data;
+}
+
+async function save() {
+  const btn = $('save');
+  btn.disabled = true;
+  btn.textContent = 'بيحفظ…';
+  try {
+    const payload = collect();
+    const jsonText = JSON.stringify(payload, null, 2);
+    const html = renderPage(payload);
+
+    const putJson = await gh('contents/data/tools.json', {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Update content from admin', content: b64encode(jsonText), sha: shaJson, branch: BRANCH })
+    });
+    shaJson = putJson.content.sha;
+
+    const page = await gh('contents/index.html?ref=' + BRANCH);
+    await gh('contents/index.html', {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Rebuild page from content', content: b64encode(html), sha: page.sha, branch: BRANCH })
+    });
+
+    say('اتحفظ. الصفحة هتتحدث خلال دقيقة تقريبًا.', 'ok');
+  } catch (e) {
+    let extra = '';
+    if (e.status === 409) extra = ' حد عدّل الصفحة في نفس الوقت — اعمل تحديث وكرر.';
+    if (e.status === 401 || e.status === 403) extra = ' التوكن مش مسموح له يكتب.';
+    say('ماحلظش: ' + e.message + extra, 'bad');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'احفظ ونزّل التعديل';
+  }
+}
+
+$('connect').addEventListener('click', async () => {
+  const t = $('token').value.trim();
+  if (!t) { $('gateMsg').textContent = 'حط التوكن الأول.'; return; }
+  $('gateMsg').textContent = 'بيتحقق…';
+  try {
+    await connect(t);
+    localStorage.setItem(LS_KEY, t);
+    renderEditor();
+    $('gateMsg').textContent = '';
+  } catch (e) {
+    token = '';
+    $('gateMsg').textContent = e.message;
+  }
+});
+
+$('forget').addEventListener('click', () => {
+  localStorage.removeItem(LS_KEY);
+  token = '';
+  $('token').value = '';
+  $('gateMsg').textContent = 'اتمسح من الجهاز.';
+});
+
+$('save').addEventListener('click', save);
+$('reload').addEventListener('click', () => { if (confirm('تسيب التعديلات اللي معملتهاش؟')) location.reload(); });
+
+const saved = localStorage.getItem(LS_KEY);
+if (saved) {
+  $('token').value = saved;
+  (async () => {
+    try { await connect(saved); renderEditor(); }
+    catch (e) { token = ''; $('gateMsg').textContent = 'التوكن المحفوظ مش شغال: ' + e.message; }
+  })();
+}
+</script>
+</body>
+</html>

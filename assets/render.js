@@ -1,0 +1,185 @@
+// Pirlo Store page renderer. One source of truth for the public page:
+// build.mjs uses it from Node, /admin uses it in the browser before saving.
+
+const esc = (s) =>
+  String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const SITE_URL = 'https://pirlostore.github.io/';
+
+function countLabel(n) {
+  if (n === 1) return 'أداة واحدة';
+  if (n === 2) return 'أداتين';
+  return n + ' أدوات';
+}
+
+function card(tool, n) {
+  const id = 'tool-' + n;
+  const links = (tool.links || [])
+    .filter((l) => l && l.url)
+    .map((l) => '<a class="file-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label || l.url) + '</a>')
+    .join('');
+  return (
+    '<section class="file-recommendation" data-recommended="false" aria-labelledby="' + id + '">' +
+    '<header class="file-recommendation-header"><div class="file-recommendation-meta">' +
+    '<span class="file-recommendation-number">' + n + '</span></div>' +
+    '<h2 id="' + id + '" class="file-recommendation-title">' + esc(tool.name) + '</h2></header>' +
+    '<div class="file-recommendation-content">' +
+    '<dl class="file-facts">' +
+    '<div><dt>بيعمل إيه</dt><dd><bdi>' + esc(tool.what) + '</bdi></dd></div>' +
+    '<div><dt>الفلوس</dt><dd><bdi>' + esc(tool.money) + '</bdi></dd></div>' +
+    '</dl>' +
+    '<div class="file-text"><p class="file-p">' + esc(tool.reality) + '</p></div>' +
+    '<aside class="file-callout file-bar" data-tone="warning"><span class="file-strong">خطر</span><span>' + esc(tool.risk) + '</span></aside>' +
+    '</div>' +
+    '<footer class="file-recommendation-links">' + links + '</footer>' +
+    '</section>'
+  );
+}
+
+function group(section, tools, startNumber) {
+  let n = startNumber;
+  const cards = tools.map((t) => { const h = card(t, n); n += 1; return h; }).join('');
+  return (
+    '<section class="file-group" aria-labelledby="group-' + esc(section.id) + '">' +
+    '<hgroup class="file-group-head"><p class="file-group-label">' + countLabel(tools.length) + '</p>' +
+    '<h2 id="group-' + esc(section.id) + '" class="file-group-heading">' + esc(section.heading) + '</h2></hgroup>' +
+    '<div class="file-recommendations">' + cards + '</div></section>'
+  );
+}
+
+function bulletList(items) {
+  if (!items || !items.length) return '';
+  return '<ul class="file-bullets">' + items.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+}
+
+function contactButton(c) {
+  return (
+    '<a class="file-button" data-variant="primary" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' +
+    '<span>' + esc(c.button) + '</span>' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+    '<path d="M18.25 15.25V5.75M18.25 5.75H8.75M18.25 5.75L6 18" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>'
+  );
+}
+
+export function renderBody(data) {
+  const parts = [];
+  parts.push(
+    '<header class="file-header"><h1 class="file-title">' + esc(data.header.title) + '</h1>' +
+    '<p class="file-fact">' + esc(data.header.fact) + '</p>' +
+    '<p class="file-intro">' + esc(data.header.intro) + '</p></header>'
+  );
+  parts.push(
+    '<section class="file-group"><h2 class="file-group-label">' + esc(data.contactTop.label) + '</h2>' +
+    '<div class="file-text"><p class="file-p">' + esc(data.contactTop.text) + '</p></div>' +
+    contactButton(data.contactTop) + '</section>'
+  );
+  parts.push(
+    '<div class="file-photos is-single" data-layout="grid" role="region" aria-label="صورة Pirlo Store">' +
+    '<button type="button" class="file-photo-zoom" aria-label="' + esc(data.hero.alt) + '، ملء الشاشة">' +
+    '<img src="' + esc(data.hero.src) + '" alt="' + esc(data.hero.alt) + '" loading="eager" decoding="async" width="1600" height="900"></button></div>' +
+    '<p class="file-caption">' + esc(data.hero.caption) + '</p>'
+  );
+  const steps = (data.start.steps || []).map((s, i) => '<li><span class="file-step-n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join('');
+  parts.push(
+    '<section class="file-group"><h2 class="file-group-heading">' + esc(data.start.heading) + '</h2>' +
+    '<div class="file-text"><p class="file-p">' + esc(data.start.text) + '</p></div>' +
+    '<ol class="file-steps">' + steps + '</ol></section>'
+  );
+  let n = 1;
+  for (const g of data.groups) {
+    const tools = (data.tools || []).filter((t) => t.group === g.id);
+    if (!tools.length) continue;
+    parts.push(group(g, tools, n));
+    n += tools.length;
+  }
+  const w = data.warnings;
+  parts.push(
+    '<section class="file-group"><hgroup class="file-group-head"><p class="file-group-label">' + esc(w.label) + '</p>' +
+    '<h2 class="file-group-heading">' + esc(w.heading) + '</h2></hgroup>' +
+    '<aside class="file-callout file-bar" data-tone="danger"><span class="file-strong">' + esc(w.callout.title) + '</span>' +
+    '<span>' + esc(w.callout.text) + '</span></aside>' + bulletList(w.bullets) + '</section>'
+  );
+  const s = data.sources;
+  parts.push(
+    '<section class="file-group"><hgroup class="file-group-head"><p class="file-group-label">' + esc(s.label) + '</p>' +
+    '<h2 class="file-group-heading">' + esc(s.heading) + '</h2></hgroup>' +
+    '<div class="file-text"><p class="file-p">' + esc(s.text) + '</p></div>' + bulletList(s.bullets) + '</section>'
+  );
+  const cb = data.contactBottom;
+  parts.push(
+    '<section class="file-group"><hgroup class="file-group-head"><p class="file-group-label">' + esc(cb.label) + '</p>' +
+    '<h2 class="file-group-heading">' + esc(cb.heading) + '</h2></hgroup>' +
+    '<div class="file-text"><p class="file-p">' + esc(cb.text) + '</p></div>' + contactButton(cb) + '</section>'
+  );
+  parts.push('<footer class="file-closing">' + esc(data.closing) + '</footer>');
+  return '<main dir="rtl" lang="ar" class="file-card" data-width="fluid">' + parts.join('') + '</main>';
+}
+
+export function renderPage(data) {
+  const title = esc(data.site.title);
+  const desc = esc(data.site.description);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': SITE_URL + '#website',
+        url: SITE_URL,
+        name: data.site.name,
+        inLanguage: 'ar',
+        description: data.site.description,
+        publisher: { '@type': 'Organization', name: data.site.name, url: SITE_URL },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': SITE_URL + '#tools',
+        name: 'بوتات وأدوات الربح من الإنترنت',
+        numberOfItems: (data.tools || []).length,
+        itemListOrder: 'https://schema.org/ItemListOrderAscending',
+        itemListElement: (data.tools || []).map((t, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: t.name,
+          url: (t.links && t.links[0] && t.links[0].url) || SITE_URL,
+        })),
+      },
+    ],
+  };
+  return (
+    '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n' +
+    '<meta charset="utf-8">\n' +
+    '<meta name="google-site-verification" content="ov5dZix8r9vbjPUwFZB8aeJ7zY2cQ5AVHWQUcjvgkmY" />\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>' + title + '</title>\n' +
+    '<meta name="description" content="' + desc + '">\n' +
+    '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n' +
+    '<link rel="canonical" href="' + SITE_URL + '">\n' +
+    '<meta name="theme-color" content="#07070C">\n' +
+    '<meta name="color-scheme" content="dark">\n' +
+    '<link rel="icon" href="assets/favicon.png" type="image/png" sizes="180x180">\n' +
+    '<link rel="apple-touch-icon" href="assets/favicon.png">\n' +
+    '<meta property="og:type" content="website">\n' +
+    '<meta property="og:site_name" content="Pirlo Store">\n' +
+    '<meta property="og:locale" content="ar_EG">\n' +
+    '<meta property="og:title" content="' + title + '">\n' +
+    '<meta property="og:description" content="' + desc + '">\n' +
+    '<meta property="og:url" content="' + SITE_URL + '">\n' +
+    '<meta property="og:image" content="' + SITE_URL + 'assets/og.jpg">\n' +
+    '<meta property="og:image:width" content="1200">\n' +
+    '<meta property="og:image:height" content="630">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<meta name="twitter:title" content="' + title + '">\n' +
+    '<meta name="twitter:description" content="' + desc + '">\n' +
+    '<meta name="twitter:image" content="' + SITE_URL + 'assets/og.jpg">\n' +
+    '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n' +
+    '<link rel="preload" href="assets/6HBTCF3E.woff2" as="font" type="font/woff2" crossorigin>\n' +
+    '<link rel="stylesheet" href="style.css">\n' +
+    '</head>\n<body>\n' +
+    renderBody(data) +
+    '\n</body>\n</html>\n'
+  );
+}
