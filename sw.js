@@ -1,5 +1,5 @@
 /* Pirlo Store service worker: offline shell, never touches /admin */
-const CACHE = 'pirlo-v3';
+const CACHE = 'pirlo-v4';
 const CORE = [
   '/',
   '/index.html',
