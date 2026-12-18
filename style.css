@@ -1117,3 +1117,14 @@ body:has(> #root > .artifact-card) > #root { padding: 0px; }
 .pirlo-cta .file-button { flex: 1 1 140px; align-self: stretch; max-width: none; font-size: 15px; }
 .pirlo-cta .file-button[data-variant="ghost"] { height: 44px; border-radius: 999px; background: rgba(120,160,255,0.08); border-color: rgba(120,160,255,0.45); color: #DCE6FF; box-shadow: none; font-weight: 700; }
 .pirlo-cta .file-button[data-variant="ghost"]:hover { background: rgba(120,160,255,0.16); }
+/* page: brand heading — plain text, styled to stay bold */
+.file-header .file-title {
+  font-size: clamp(38px, 10vw, 46px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8EEFF 45%, #E9C97F 100%) padding-box text;
+  color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(120, 160, 255, 0.35));
+}
