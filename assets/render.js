@@ -109,6 +109,17 @@ function dash(data) {
   );
 }
 
+
+function shareRow(c) {
+  if (!c || !c.shareLabel) return '';
+  const text = (c.shareText || '').replace(/\s+/g, ' ').trim();
+  return (
+    '<button type="button" class="pirlo-share" data-share-url="' + esc(SITE_URL) + '" data-share-text="' + esc(text) + '">' +
+    '<span>' + esc(c.shareLabel) + '</span></button>' +
+    (c.shareHint ? '<p class="pirlo-share-hint">' + esc(c.shareHint) + '</p>' : '')
+  );
+}
+
 function ctaBlock(c) {
   if (!c) return '';
   return (
@@ -118,6 +129,7 @@ function ctaBlock(c) {
     '<a class="file-button" data-variant="primary" href="' + esc(c.botUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(c.botLabel) + '</span></a>' +
     '<a class="file-button" data-variant="ghost" href="' + esc(c.channelUrl) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(c.channelLabel) + '</span></a>' +
     apkButton(c) +
+    shareRow(c) +
     '</div></section>'
   );
 }
@@ -129,6 +141,7 @@ export function renderBody(data) {
     '<p class="file-fact">' + esc(data.header.fact) + '</p>' +
     '<p class="file-intro">' + esc(data.header.intro) + '</p></header>'
   );
+  parts.push(ctaBlock(data.cta));
   parts.push(
     '<section class="file-group"><h2 class="file-group-label">' + esc(data.contactTop.label) + '</h2>' +
     '<div class="file-text"><p class="file-p">' + esc(data.contactTop.text) + '</p></div>' +
@@ -140,7 +153,6 @@ export function renderBody(data) {
     '<img src="' + esc(data.hero.src) + '" alt="' + esc(data.hero.alt) + '" loading="eager" decoding="async" width="1600" height="900"></button></div>' +
     '<p class="file-caption">' + esc(data.hero.caption) + '</p>'
   );
-  parts.push(ctaBlock(data.cta));
   parts.push(dash(data));
   const steps = (data.start.steps || []).map((s, i) => '<li><span class="file-step-n">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join('');
   parts.push(
@@ -194,6 +206,11 @@ const BOOT_SCRIPT =
   'btn.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){chip.hidden=true;deferred=null;});});' +
   'x.addEventListener("click",function(){chip.hidden=true;try{localStorage.setItem("pirlo-install-hidden","1");}catch(e){}});' +
   'window.addEventListener("appinstalled",function(){chip.hidden=true;});' +
+  'var sh=document.querySelector(".pirlo-share");if(sh){sh.addEventListener("click",function(){' +
+  'var u=sh.getAttribute("data-share-url"),t=sh.getAttribute("data-share-text")||"";' +
+  'if(navigator.share){navigator.share({title:document.title,text:t,url:u}).catch(function(){});return;}' +
+  'try{navigator.clipboard.writeText(t+" "+u);var sp=sh.querySelector("span");if(sp){var o=sp.textContent;sp.textContent="اتنسخ ✔";setTimeout(function(){sp.textContent=o;},1600);}}catch(e){location.href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t);}' +
+  '});}' +
   '})();<' + '/script>';
 
 export function renderPage(data) {
